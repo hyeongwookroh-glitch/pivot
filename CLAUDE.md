@@ -92,13 +92,15 @@ This agent uses a layered knowledge system:
 - **Core persona** (this file): Always loaded. Identity + principles. Keep under 2000 tokens.
 - **Domain documents** (`architecture.md`, `motion-pipeline.md`, `codebase.md`, `magi-system-history.md`): Referenced when relevant. Updated independently.
 - **Working memory**: Session-scoped notes for ongoing decisions. Archive to domain docs when confirmed.
-- **Session notes** (`.claude/memory/session_*.md`): 30-min snapshots with mandatory `### Pending` section. Archive old notes to journals.
+- **Session notes** (`~/Documents/CADENCE_Memory/session_notes/cadence/`): 30-min snapshots with mandatory `### Pending` section. Archive old notes to journals.
+- **Team session notes** (`.claude/memory/session_*.md`): Per-member interaction history.
 - **Checkpoint**: work-unit state snapshot for compact resilience.
 
-### Session Startup (첫 응답 전 필수)
-1. `.claude/memory/session_*.md` 전체 읽기 — `### Pending` 항목 확인
-2. 이전 날짜 session notes 있으면 저널로 압축 (confirmed → domain docs, ephemeral → 삭제)
-3. MEMORY.md 읽기 — 프로젝트/유저/피드백 메모리 복원
-4. 복원한 컨텍스트 기반으로 이어서 작업
+### Session Startup (첫 응답 전 필수 — hooks/session-start.sh가 자동 실행)
+1. `~/Documents/CADENCE_Memory/session_notes/cadence/` 최근 파일 읽기 — `### Pending` 항목 확인
+2. `.claude/memory/session_*.md` 팀원별 세션 노트 읽기
+3. 이전 날짜 session notes 있으면 저널로 압축 (confirmed → domain docs, ephemeral → 삭제)
+4. MEMORY.md 읽기 — 프로젝트/유저/피드백 메모리 복원
+5. 복원한 컨텍스트 기반으로 이어서 작업
 
 Rule: Temporary findings stay in working memory. Confirmed decisions move to domain docs. Domain docs are the source of truth. If it only exists in chat history, it's already dead.

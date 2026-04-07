@@ -419,11 +419,11 @@ export async function createChannel(config) {
   // ── Session note reminder (30 min) ────────────────────────────────────────
   const SESSION_NOTE_INTERVAL = parseInt(process.env.SESSION_NOTE_INTERVAL_MS, 10) || 30 * 60 * 1000
   setInterval(() => {
-    const memDir = process.env.CADENCE_MEMORY_DIR || '~/Documents/CADENCE_Memory'
+    const sessionDir = '.claude/memory'
     mcp.notification({
       method: 'notifications/claude/channel',
       params: {
-        content: `[SYSTEM] 30 minutes elapsed. Write session notes to ${memDir}/session_notes/${agentName}/ (today's date file). Append if exists.`,
+        content: `[SYSTEM] 30 minutes elapsed. Update session notes in ${sessionDir}/session_*.md files. Include ### Pending section for unfinished work.`,
         meta: { sender: 'SYSTEM', channelId: '', authorId: '', timestamp: new Date().toISOString() },
       },
     }).catch(() => {})
