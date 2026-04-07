@@ -20,6 +20,7 @@ notify_exit() {
 while true; do
   claude \
     --model opus \
+    --effort max \
     --dangerously-skip-permissions \
     --strict-mcp-config --mcp-config .mcp-cadence.json \
     --dangerously-load-development-channels server:cadence
