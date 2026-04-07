@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cadence": {
+      "command": "node",
+      "args": ["/Users/cto/Projects/cadence/channels/cadence-slack.mjs"]
+    }
+  }
+}
