@@ -86,7 +86,7 @@ async function downloadImageLocal(url, mime, token) {
     const dest = path.join(INBOX_IMAGES_DIR, name)
     await fs.writeFile(dest, buf)
     return dest
-  } catch { return null }
+  } catch (e) { log('Image download error:', e.message); return null }
 }
 
 async function downloadFileLocal(url, name, token, log) {
@@ -373,9 +373,11 @@ export async function createChannel(config) {
       if (images.length > 0) {
         ;(async () => {
           const paths = []
+          let failCount = 0
           for (const img of images) {
             const p = await downloadImageLocal(img.url, img.mime, SLACK_BOT_TOKEN)
             if (p) paths.push(p)
+            else failCount++
           }
           if (paths.length > 0) {
             mcp.notification({
@@ -386,6 +388,15 @@ export async function createChannel(config) {
               },
             }).catch(e => log('Image path notification failed:', e.message))
             log(`Images downloaded: ${paths.length}`)
+          }
+          if (failCount > 0) {
+            mcp.notification({
+              method: 'notifications/claude/channel',
+              params: {
+                content: `[Image download failed: ${failCount} file(s) — check logs for details]`,
+                meta: { sender: 'SYSTEM', authorId: event.user, channelId: event.channel, timestamp: new Date().toISOString() },
+              },
+            }).catch(e => log('Image fail notification failed:', e.message))
           }
         })().catch(e => log('Background image download failed:', e.message))
       }

@@ -19,7 +19,7 @@ notify_exit() {
 
 while true; do
   claude \
-    --model sonnet \
+    --model opus \
     --dangerously-skip-permissions \
     --strict-mcp-config --mcp-config .mcp-cadence.json \
     --dangerously-load-development-channels server:cadence
