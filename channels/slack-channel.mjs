@@ -48,7 +48,7 @@ function downloadBuffer(url, token = null, maxBytes = 20 * 1024 * 1024, depth = 
 
 const IMAGE_MIME_SET = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp'])
 const FILE_DOWNLOAD_TYPES = new Set(['.pdf', '.json', '.csv', '.xlsx', '.docx', '.pptx', '.zip', '.html'])
-const TEXT_TYPES = new Set(['.txt', '.md', '.markdown'])
+const TEXT_TYPES = new Set(['.txt', '.md', '.markdown', '.ms', '.py', '.js', '.ts', '.cs', '.cpp', '.c', '.h', '.hpp', '.swift', '.kt', '.go', '.rs', '.sh', '.bash', '.mxs'])
 
 function slackFileExt(file) {
   return file.name ? (file.name.toLowerCase().match(/\.\w+$/)?.[0] || '') : ''
@@ -296,20 +296,13 @@ export async function createChannel(config) {
     }).catch(() => {})
   })
 
-  // ── Message handler ───────────────────────────────────────────────────────
-  app.event('message', async ({ event, client }) => {
+  // ── Shared event processor ────────────────────────────────────────────────
+  async function processEvent(event, client) {
     try {
-      // Ignore edits, deletions, bot's own messages
       if (event.subtype && !['file_share'].includes(event.subtype)) return
       if (event.bot_id) return
       if (!event.user) return
       if (isDuplicate(`${agentName}_${event.ts}_${event.channel}`)) return
-
-      const isMentioned = event.text?.includes(`<@${BOT_USER_ID}>`)
-      const isDM = event.channel_type === 'im'
-      const isHomeChannel = event.channel === homeChannel
-
-      if (!isMentioned && !isDM) return
 
       // Resolve username
       let username = event.user
@@ -397,6 +390,19 @@ export async function createChannel(config) {
         })().catch(e => log('Background image download failed:', e.message))
       }
     } catch (e) { log('Message processing error:', e.message) }
+  }
+
+  // ── Message handler (DM + home channel + channels where bot is member) ────
+  app.event('message', async ({ event, client }) => {
+    const isMentioned = event.text?.includes(`<@${BOT_USER_ID}>`)
+    const isDM = event.channel_type === 'im'
+    if (!isMentioned && !isDM) return
+    await processEvent(event, client)
+  })
+
+  // ── app_mention handler (any channel, even without bot membership) ─────────
+  app.event('app_mention', async ({ event, client }) => {
+    await processEvent(event, client)
   })
 
   // ── Session note reminder (30 min) ────────────────────────────────────────
