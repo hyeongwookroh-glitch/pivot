@@ -26,9 +26,46 @@ Slack message
 
 **MCP 설정**: `.mcp-cadence.json` — 절대 경로로 채널 스크립트 지정. 클론 후 경로 수정 필요.
 
-**메모리 경로**: `~/Documents/CADENCE_Memory/` (기본값, `CADENCE_MEMORY_DIR`로 변경 가능)
-- `session_notes/cadence/YYYY-MM-DD.md` — 30분 단위 세션 노트
-- `inbox/` — Slack 수신 이미지/파일
+현재 연결된 MCP 서버:
+| 서버 | 타입 | 용도 |
+|------|------|------|
+| `cadence` | stdio (Node.js) | Slack Bot 메시지 송수신 |
+| `atlassian` | HTTP remote | Jira/Confluence 읽기쓰기 |
+| `slack` | HTTP remote | Slack 공식 (검색, 채널 읽기) |
+
+### Hooks
+
+Claude Code lifecycle hook 시스템. `.claude/settings.local.json`에 등록.
+
+| Hook | 스크립트 | 역할 |
+|------|----------|------|
+| `SessionStart` | `hooks/session-start.sh` | 이전 세션 컨텍스트 로드, LogCompact 실행 |
+| `PreCompact` | `hooks/pre-compact.sh` | 컴팩션 전 checkpoint 작성 강제 |
+| `PostCompact` | `hooks/post-compact.sh` | Persona + Checkpoint + Session Notes 재주입 |
+| `Stop` | `hooks/stop.sh` | 세션 종료 마커 기록 |
+
+### 메모리 구조
+
+```
+~/Documents/CADENCE_Memory/          # 메인 (CADENCE_MEMORY_DIR로 변경 가능)
+├── session_notes/cadence/           # 30분 단위 세션 노트 (YYYY-MM-DD.md)
+├── journals/                        # 월별 아카이브 (YYYY-MM.md)
+├── checkpoint.md                    # 컴팩션 복구용 워킹 스테이트
+└── inbox/                           # Slack 수신 이미지/파일
+
+.claude/memory/                      # 팀원별 세션 노트 + 도메인 지식
+├── session_*.md                     # 팀원별 작업 히스토리
+├── architecture.md                  # 에이전트 시스템 설계
+├── motion-pipeline.md               # 모션 파이프라인 지식
+├── magi-system-history.md           # MAGI 계보
+└── MEMORY.md                        # 자동 메모리 인덱스
+```
+
+### 원격 트리거 (Cron)
+
+| 트리거 | 스케줄 | 용도 |
+|--------|--------|------|
+| `daily-tech-newsletter` | 23:00 UTC (08:00 KST) | 데일리 테크 브리핑 → C0AR5BRM170 |
 
 ---
 
@@ -76,8 +113,33 @@ bash run-cadence.sh
 | 이름 | 역할 |
 |------|------|
 | 장민호 (Mino) | CTO |
-| 종원님 | Unity 클라이언트/엔진 프로그래머 |
-| 형욱님 | 풀스택 개발자 |
-| 진호님 | PM |
+| 최종원 | Unity 클라이언트/엔진 |
+| 노형욱 | 풀스택 |
+| 서진호 | PM |
+| 오세기 | 공동대표 |
+| 황병권 | 애니메이터 |
 
 Slack에서 CADENCE 앱에 멘션하거나 DM으로 호출 가능.
+
+### 디렉토리 구조
+
+```
+cadence/
+├── CLAUDE.md                # 핵심 페르소나 + 원칙
+├── README.md                # 이 파일
+├── run-cadence.sh           # 자동 재시작 래퍼
+├── .mcp-cadence.json        # MCP 서버 설정
+├── .claude/
+│   ├── settings.local.json  # 훅 등록 + 권한
+│   └── memory/              # 도메인 지식 + 팀 세션 노트
+├── channels/
+│   └── cadence-slack.mjs    # Slack MCP 서버
+├── hooks/
+│   ├── session-start.sh     # SessionStart
+│   ├── pre-compact.sh       # PreCompact
+│   ├── post-compact.sh      # PostCompact
+│   ├── stop.sh              # Stop
+│   └── log-compact.sh       # 세션 노트 아카이브 유틸
+├── postmortems/             # 사후 분석 문서
+└── private/                 # 토큰, 드래프트 (gitignored)
+```

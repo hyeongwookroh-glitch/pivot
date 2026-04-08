@@ -16,7 +16,19 @@ echo ""
 cat "$REPO_ROOT/CLAUDE.md"
 echo ""
 
-# 2. Main session notes (today's date)
+# 2. Checkpoint FIRST (working state = "지금 뭐 하고 있었지?" — 가장 급함)
+for cp in "$CADENCE_MEMORY/checkpoint.md" "$TEAM_MEMORY_DIR/checkpoint.md"; do
+  if [ -f "$cp" ]; then
+    echo "## Checkpoint (recovered — act on this IMMEDIATELY)"
+    echo ""
+    cat "$cp"
+    echo ""
+    rm "$cp"
+    break
+  fi
+done
+
+# 3. Main session notes (today's date — history/context)
 TODAY=$(date +%Y-%m-%d)
 if [ -f "$SESSION_DIR/$TODAY.md" ]; then
   echo "## Session Notes ($TODAY)"
@@ -25,7 +37,7 @@ if [ -f "$SESSION_DIR/$TODAY.md" ]; then
   echo ""
 fi
 
-# 3. Team member session notes
+# 4. Team member session notes
 echo "## Team Session Notes"
 echo ""
 for f in "$TEAM_MEMORY_DIR"/session_*.md; do
@@ -33,17 +45,6 @@ for f in "$TEAM_MEMORY_DIR"/session_*.md; do
   echo "### $(basename "$f")"
   cat "$f"
   echo ""
-done
-
-# 4. Checkpoint (if exists)
-for cp in "$CADENCE_MEMORY/checkpoint.md" "$TEAM_MEMORY_DIR/checkpoint.md"; do
-  if [ -f "$cp" ]; then
-    echo "## Checkpoint"
-    echo ""
-    cat "$cp"
-    echo ""
-    break
-  fi
 done
 
 # 5. Memory index

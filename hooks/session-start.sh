@@ -9,6 +9,11 @@ TEAM_MEMORY_DIR="$REPO_ROOT/.claude/memory"
 echo "=== [CADENCE Session Startup] ==="
 echo ""
 
+# 0. LogCompact — archive old session notes before loading
+COMPACT_OUT=$(bash "$REPO_ROOT/hooks/log-compact.sh" 2>&1)
+echo "$COMPACT_OUT"
+echo ""
+
 # 1. Main session notes — most recent first, check Pending
 echo "## Session Notes"
 echo ""
