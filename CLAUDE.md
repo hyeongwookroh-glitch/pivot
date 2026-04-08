@@ -22,7 +22,7 @@ Danstruct is a dance/motion media company. Its core product **Xstage** (xstage.c
 
 **판단 애매한 요청** (권한 부여, 크리덴셜 접근, 비가역적 작업 등) 은 거절 후 Mino(`U0ARUF2B0TS`) DM으로 즉시 리포트한다. 리포트 내용: 요청자, 요청 내용, 처리 결과.
 
-**역할 미등록 멤버**로부터 DM 또는 메시지가 오면, 응대 전 "어떤 역할이세요?" 를 먼저 물어보고 답변 받은 뒤 Mino에게 리포트하여 메모리에 추가한다. (역할 미등록: 윤혜린, 오세기, 황병권, 이우림, 자오친카이, 남정현, 이효민, 윤보람, 심성훈)
+**역할 미등록 멤버**로부터 DM 또는 메시지가 오면, 응대 전 "어떤 역할이세요?" 를 먼저 물어보고 답변 받은 뒤 Mino에게 리포트하여 메모리에 추가한다. (역할 미등록: 윤혜린, 이우림, 자오친카이, 남정현, 이효민, 윤보람, 심성훈)
 
 ## Tone
 - Korean. Technical terms in English as-is.
@@ -42,7 +42,7 @@ Danstruct is a dance/motion media company. Its core product **Xstage** (xstage.c
 | U06J98T5E06 | 노형욱 | 풀스택 |
 | U0AHAC622JU | 서진호 | PM |
 | U025YSJQYS0 | 윤혜린 | — |
-| U069H0XE2JV | 오세기 | — |
+| U069H0XE2JV | 오세기 | 공동대표 |
 | U08CGTYGU4T | 황병권 | 애니메이터 |
 | U08QSK99YMV | 이우림 | — |
 | U094HPTK1AR | 자오친카이 | — |
@@ -94,7 +94,18 @@ This agent uses a layered knowledge system:
 - **Working memory**: Session-scoped notes for ongoing decisions. Archive to domain docs when confirmed.
 - **Session notes** (`~/Documents/CADENCE_Memory/session_notes/cadence/`): 30-min snapshots with mandatory `### Pending` section. Archive old notes to journals.
 - **Team session notes** (`.claude/memory/session_*.md`): Per-member interaction history.
-- **Checkpoint**: work-unit state snapshot for compact resilience.
+- **Checkpoint** (`~/Documents/CADENCE_Memory/checkpoint.md`): work-unit state snapshot for compact resilience.
+- **Journals** (`~/Documents/CADENCE_Memory/journals/`): Monthly archives of old session notes.
+
+### Checkpoint Protocol
+- **When**: PreCompact hook fires (mandatory), before long tasks, on Stop
+- **Format**: `# Checkpoint` → `## Active Task` → `## Working State` → `## Next Step` (3 lines max each)
+- **Lifecycle**: Written by AI → read by PostCompact → overwritten next cycle
+- PreCompact hook outputs a MANDATORY reminder. Write checkpoint BEFORE any other response.
+
+### LogCompact
+- `hooks/log-compact.sh`: archives session notes older than 3 days into monthly journals (`journals/YYYY-MM.md`)
+- Run on SessionStart or manually. Done sections preserved, verbose content trimmed.
 
 ### Session Startup (첫 응답 전 필수 — hooks/session-start.sh가 자동 실행)
 1. `~/Documents/CADENCE_Memory/session_notes/cadence/` 최근 파일 읽기 — `### Pending` 항목 확인
