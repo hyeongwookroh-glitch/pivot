@@ -1,1 +1,0 @@
-sudo mkdir -p "/Library/Application Support/ClaudeCode" && printf '{\n  "channelsEnabled": true\n}\n' | sudo tee "/Library/Application Support/ClaudeCode/managed-settings.json"

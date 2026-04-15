@@ -13,5 +13,5 @@ node_modules/
 *.png
 *.jpg
 *.jpeg
-스크린샷*
 .DS_Store
+Thumbs.db

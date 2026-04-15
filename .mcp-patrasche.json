@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "patrasche": {
+      "command": "node",
+      "args": ["channels/patrasche-discord.mjs"]
+    }
+  }
+}
