@@ -3,6 +3,24 @@
     "patrasche": {
       "command": "node",
       "args": ["channels/patrasche-discord.mjs"]
+    },
+    "fal": {
+      "command": "npx",
+      "args": ["-y", "fal-ai-mcp-server"],
+      "env": {
+        "FAL_KEY": "${FAL_KEY}"
+      }
+    },
+    "figma": {
+      "command": "npx",
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "${FIGMA_ACCESS_TOKEN}"
+      }
+    },
+    "iconify": {
+      "command": "npx",
+      "args": ["-y", "iconify-mcp"]
     }
   }
 }
