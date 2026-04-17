@@ -156,6 +156,23 @@ npx -y figma-developer-mcp --help
 npx -y iconify-mcp --help
 ```
 
+#### 6-5. Kenney SFX 팩 자동 다운로드
+CC0 효과음 팩 6종 (UI Audio, Interface Sounds, Impact Sounds, Digital Audio, Casino Audio, RPG Audio) — `assets/sfx/kenney/` 에 자동 설치.
+
+**macOS / Linux:**
+```bash
+bash scripts/install-boardgame-assets.sh
+```
+
+**Windows (PowerShell):**
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-boardgame-assets.ps1
+```
+
+스크립트는 idempotent (이미 설치된 팩은 skip). 다운로드된 파일은 `.gitignore`로 제외 — 레포에는 들어가지 않음.
+
+BGM·게임 고유 이펙트는 현재 수동. 필요해지면 ElevenLabs MCP 추가 셋업.
+
 ### Step 7: Verification
 
 **macOS / Linux:**
@@ -191,3 +208,4 @@ run-patrasche.bat
 | Figma 파일 접근 불가 | Econev 팩이 본인 Figma에 복제 안됨 | Step 6-3 재수행 (Community 파일 원본은 API 접근 제한) |
 | `iconify` MCP 응답 느림 | Iconify API 네트워크 이슈 | iconify.design 상태 확인, 재시도 |
 | `npx -y` 실패 | Node.js 버전 낮음 or npm 캐시 오염 | Node 18+ 확인, `npm cache clean --force` |
+| Kenney 팩 다운로드 실패 | URL 변경 or 네트워크 | 스크립트가 출력한 수동 URL로 직접 받아서 `assets/sfx/kenney/<pack-name>/` 에 압축 풀기 |

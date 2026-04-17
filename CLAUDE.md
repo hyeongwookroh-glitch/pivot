@@ -81,9 +81,10 @@ Your job is to accelerate your user's development work — write code, debug, de
 - 코드 UI (버튼·다이얼로그 동작): Tailwind로 직접 구현
 
 ### Sound (SFX + BGM)
-- 1차 출처: **Kenney audio packs** (CC0, 수동 다운로드)
+- 1차 출처: **Kenney audio packs** (CC0, `scripts/install-boardgame-assets.sh`/`.ps1`로 자동 다운로드)
   - https://kenney.nl/assets/category:Audio
-  - `assets/sfx/kenney/` 에 팩 단위로 저장
+  - `assets/sfx/kenney/` 에 팩 단위로 저장 (gitignored)
+  - 설치되는 6개 팩: `ui-audio`, `interface-sounds`, `impact-sounds`, `digital-audio`, `casino-audio`, `rpg-audio`
   - 카드 넘기기·주사위·코인·버튼 등 공통 SFX 대부분 커버
 - 2차 출처: **Freesound.org** (CC 라이선스 다양, 수동 큐레이션)
   - 특이한 효과음 필요 시 검색 → 라이선스 확인 → 다운로드
