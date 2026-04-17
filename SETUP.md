@@ -123,7 +123,40 @@ New-Item -ItemType Directory -Path "$env:USERPROFILE\Documents\Patrasche_Memory\
 (빈 상태 — 작업 진행하면서 자동으로 채워짐)
 ```
 
-### Step 6: Verification
+### Step 6: 보드게임 개발 MCP (옵션)
+
+보드게임 프로젝트를 안 할 거면 이 단계는 건너뛰어도 됨. 스킵해도 Discord 기동은 정상.
+
+필요한 것: **fal.ai API key**, **Figma Personal Access Token**, **Econev 팩 Figma 복제본**.
+
+#### 6-1. fal.ai API key 발급
+1. https://fal.ai/dashboard/keys 접속 (로그인)
+2. "Create new key" → 이름 자유, 전체 권한
+3. 생성된 키 복사 → `.env`의 `FAL_KEY=...` 입력
+
+#### 6-2. Figma Personal Access Token 발급
+1. https://www.figma.com/settings 접속
+2. "Personal access tokens" 섹션 → "Generate new token"
+3. 이름 자유, Scopes는 **File content: Read-only** 필수 (**Current user: Read-only**, **Library content: Read-only** 권장)
+4. 생성된 토큰 복사 → `.env`의 `FIGMA_ACCESS_TOKEN=...` 입력
+
+#### 6-3. Econev UI 라이브러리 복제 (1회성)
+1. [Games UI/UX Elements Library 10,000+ by Econev](https://www.figma.com/community/file/1401135710750637762) 접속
+2. "Open in Figma" → 본인 팀/드래프트로 **Duplicate**
+3. 복제된 파일 URL에서 file ID 추출 (`figma.com/design/<FILE_ID>/...`)
+4. 첫 세션에서 Patrasche에게 file ID 전달 → `assets/econev_index.json` 인덱싱 요청
+
+#### 6-4. MCP 서버 설치 확인
+`.mcp-patrasche.json`에 `fal`, `figma`, `iconify` 엔트리가 이미 포함되어 있음. 첫 실행 시 `npx -y`로 자동 다운로드.
+
+미리 캐시하려면:
+```bash
+npx -y fal-ai-mcp-server --help
+npx -y figma-developer-mcp --help
+npx -y iconify-mcp --help
+```
+
+### Step 7: Verification
 
 **macOS / Linux:**
 ```bash
@@ -153,3 +186,8 @@ run-patrasche.bat
 | 메시지 감지 안됨 | MESSAGE CONTENT Intent 미활성화 | Developer Portal → Bot → Intent 활성화 |
 | hooks 실행 안됨 | `.claude/settings.json` 누락 (clone 확인) 또는 Windows에서 PowerShell 오버라이드 필요 | Step 3 참고 |
 | 세션 노트 에러 | 메모리 디렉토리 없음 | Step 4 재실행 |
+| `fal` MCP 401/403 | `FAL_KEY` 미설정 or 오기입 | `.env` 재확인, fal.ai 대시보드에서 키 재발급 |
+| `figma` MCP 403 | `FIGMA_ACCESS_TOKEN` 권한 부족 | Scope에 File content: Read-only 포함 확인 |
+| Figma 파일 접근 불가 | Econev 팩이 본인 Figma에 복제 안됨 | Step 6-3 재수행 (Community 파일 원본은 API 접근 제한) |
+| `iconify` MCP 응답 느림 | Iconify API 네트워크 이슈 | iconify.design 상태 확인, 재시도 |
+| `npx -y` 실패 | Node.js 버전 낮음 or npm 캐시 오염 | Node 18+ 확인, `npm cache clean --force` |
