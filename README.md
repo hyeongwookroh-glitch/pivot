@@ -52,7 +52,10 @@ cp .env.example .env
 | [fal.ai Flux](https://fal.ai/models/fal-ai/flux) | 일러스트·배경·스플래시 생성 | 종량제 |
 | [Econev 10K](https://www.figma.com/community/file/1401135710750637762) | UI 에셋·프레임·토큰 | Figma Community (확인 후 사용) |
 | [Iconify game-icons](https://iconify.design/icon-sets/game-icons/) | 판타지/RPG 심볼 (폴백) | CC BY 3.0 |
-| [Kenney.nl](https://kenney.nl/assets) | CC0 보드게임 에셋 팩 (수동) | CC0 |
+| [Kenney.nl (visual)](https://kenney.nl/assets) | CC0 보드게임 시각 에셋 팩 (수동) | CC0 |
+| [Kenney.nl (audio)](https://kenney.nl/assets/category:Audio) | CC0 SFX 팩 (카드·주사위·코인·버튼) | CC0 |
+| [Freesound.org](https://freesound.org) | SFX 큐레이션 검색 (보조) | CC 다양 (건별 확인) |
+| ElevenLabs SFX (옵션) | AI 생성 고유 이펙트 — Kenney/Freesound 부족 시 추가 | 종량제 |
 
 ## 실행
 

@@ -80,6 +80,19 @@ Your job is to accelerate your user's development work — write code, debug, de
 - 보조: **Iconify `game-icons:*`** (`iconify` MCP) — Econev에 없는 판타지 실루엣 필요 시
 - 코드 UI (버튼·다이얼로그 동작): Tailwind로 직접 구현
 
+### Sound (SFX + BGM)
+- 1차 출처: **Kenney audio packs** (CC0, 수동 다운로드)
+  - https://kenney.nl/assets/category:Audio
+  - `assets/sfx/kenney/` 에 팩 단위로 저장
+  - 카드 넘기기·주사위·코인·버튼 등 공통 SFX 대부분 커버
+- 2차 출처: **Freesound.org** (CC 라이선스 다양, 수동 큐레이션)
+  - 특이한 효과음 필요 시 검색 → 라이선스 확인 → 다운로드
+- 3차 (옵션, 아직 미설치): **ElevenLabs SFX MCP**
+  - Kenney/Freesound에 없는 게임 고유 이펙트만 AI 생성
+  - `.env`에 `ELEVENLABS_API_KEY` 설정 + `.mcp-patrasche.json`에 `elevenlabs` 추가 필요
+  - 월 10k credit 무료, 초과 시 종량제
+- 4차 (옵션): **fal.ai stable-audio** — BGM 생성, 기존 `fal` MCP 재활용 가능
+
 ### Asset Selection Workflow
 
 1. **스타일 앵커 결정** — 프로젝트 시작 시 Econev 내 하나의 스타일 팩 지정. 이후 모든 UI 에셋은 그 팩 내에서만 선택 (드리프트 방지)
@@ -98,6 +111,8 @@ Your job is to accelerate your user's development work — write code, debug, de
      icons/            # 액션·상태 아이콘
      panels/           # HUD·다이얼로그 배경
      textures/         # 반복 텍스처
+     sfx/              # 효과음 (kenney/ 하위 팩별)
+     bgm/              # 배경음악
    ```
 
 ### 미적 판단이 필요한 케이스
