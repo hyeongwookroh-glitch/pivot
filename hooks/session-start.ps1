@@ -1,11 +1,11 @@
 # SessionStart hook — load previous session context before first response
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-$PatrascheMemory = if ($env:PATRASCHE_MEMORY_DIR) { $env:PATRASCHE_MEMORY_DIR } else { "$env:USERPROFILE\Documents\Patrasche_Memory" }
-$SessionDir = "$PatrascheMemory\session_notes\patrasche"
+$PivotMemory = if ($env:PIVOT_MEMORY_DIR) { $env:PIVOT_MEMORY_DIR } else { "$env:USERPROFILE\Documents\Pivot_Memory" }
+$SessionDir = "$PivotMemory\session_notes\pivot"
 $MemoryDir = "$RepoRoot\.claude\memory"
 
-Write-Output "=== [Patrasche Session Startup] ==="
+Write-Output "=== [Pivot Session Startup] ==="
 Write-Output ""
 
 if (!(Test-Path $SessionDir)) { New-Item -ItemType Directory -Path $SessionDir -Force | Out-Null }

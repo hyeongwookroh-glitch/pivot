@@ -1,6 +1,9 @@
-# Patrasche
+# Pivot
 
-풀스택 개발 + 보드게임 개발 파트너 AI 에이전트. Discord 기반, macOS/Windows 지원.
+데이터 정합화·학습 AI 에이전트. Discord 기반, macOS/Windows 지원.
+
+> **Purpose 1 (임시):** 비정합 데이터 목록 → 정합 데이터 변환 + 변환 규칙 학습 → 결과 데이터만으로 원본 예측 정확도 향상.
+> Purpose 1 종료 후 새 페르소나로 교체 예정 (메모리 리셋 후).
 
 ---
 
@@ -8,13 +11,13 @@
 - macOS 또는 Windows 10+
 - [Claude Code CLI](https://claude.ai/code) 설치 및 로그인
 - Node.js 18+
+- (권장) Python 3.11+ — 데이터 처리용
 
 ## 초기 설치
 
 ```bash
-git clone <repo-url> patrasche
-cd patrasche
-git checkout setup/patrasche
+git clone <repo-url> pivot
+cd pivot
 
 # 의존성 설치
 cd channels && npm install && cd ..
@@ -22,67 +25,36 @@ cd channels && npm install && cd ..
 # 환경변수 설정
 cp .env.example .env
 # .env 편집: Discord 토큰 + 채널 ID 입력
-# (옵션) 보드게임 워크플로용: FAL_KEY, FIGMA_ACCESS_TOKEN
 ```
 
-## 보드게임 개발 모드
-
-일러스트 생성과 UI 에셋 셋업을 MCP로 자동화. 자세한 워크플로는 `CLAUDE.md`의 "Asset Workflow" 섹션 참고.
-
-**셋업 체크리스트:**
-
-1. **fal.ai API Key 발급**
-   - https://fal.ai/dashboard/keys
-   - `.env`에 `FAL_KEY=...` 입력
-2. **Figma Personal Access Token 발급**
-   - https://www.figma.com/settings → "Personal access tokens" → Generate new
-   - `.env`에 `FIGMA_ACCESS_TOKEN=...` 입력
-3. **Econev UI 라이브러리 복제** (1회성, 수동)
-   - [Games UI/UX Elements Library 10,000+ by Econev](https://www.figma.com/community/file/1401135710750637762)
-   - Figma에서 "Open in Figma" → 본인 팀/드래프트로 Duplicate
-   - 복제된 파일의 URL에서 `file/<FILE_ID>` 추출 → 프로젝트에 메모
-4. **MCP 서버 자동 로드**
-   - `.mcp-patrasche.json`에 `fal`, `figma`, `iconify` 추가됨 (npx로 자동 설치)
-   - 첫 실행 시 `npx -y` 로 다운로드
-
-**참고 에셋 출처**
-
-| 출처 | 용도 | 라이선스 |
-|---|---|---|
-| [fal.ai Flux](https://fal.ai/models/fal-ai/flux) | 일러스트·배경·스플래시 생성 | 종량제 |
-| [Econev 10K](https://www.figma.com/community/file/1401135710750637762) | UI 에셋·프레임·토큰 | Figma Community (확인 후 사용) |
-| [Iconify game-icons](https://iconify.design/icon-sets/game-icons/) | 판타지/RPG 심볼 (폴백) | CC BY 3.0 |
-| [Kenney.nl (visual)](https://kenney.nl/assets) | CC0 보드게임 시각 에셋 팩 (수동) | CC0 |
-| [Kenney.nl (audio)](https://kenney.nl/assets/category:Audio) | CC0 SFX 팩 (카드·주사위·코인·버튼) | CC0 |
-| [Freesound.org](https://freesound.org) | SFX 큐레이션 검색 (보조) | CC 다양 (건별 확인) |
-| ElevenLabs SFX (옵션) | AI 생성 고유 이펙트 — Kenney/Freesound 부족 시 추가 | 종량제 |
+자세한 셋업은 `SETUP.md` 참고.
 
 ## 실행
 
 **macOS / Linux:**
 ```bash
-bash run-patrasche.sh
+bash run-pivot.sh
 ```
 
 **Windows:**
 ```cmd
-run-patrasche.bat
+run-pivot.bat
 ```
 
 ## 디렉토리 구조
 
 ```
-patrasche/
-├── CLAUDE.md                  # 페르소나 (개발자 + 보드게임 파트너)
+pivot/
+├── CLAUDE.md                  # 페르소나 (Purpose 1: 데이터 정합화 에이전트)
 ├── README.md                  # 이 파일
 ├── SETUP.md                   # 자동 셋업 가이드
-├── run-patrasche.sh           # macOS 실행 래퍼
-├── run-patrasche.bat          # Windows 실행 래퍼
-├── .mcp-patrasche.json        # MCP 서버 설정 (Discord + fal.ai + Figma + Iconify)
-├── .env                       # Discord 토큰, FAL_KEY, FIGMA_ACCESS_TOKEN (gitignored)
+├── run-pivot.sh               # macOS 실행 래퍼
+├── run-pivot.bat              # Windows 실행 래퍼
+├── .mcp-pivot.json            # MCP 서버 설정 (Discord)
+├── .env                       # Discord 토큰 (gitignored)
 ├── channels/
 │   ├── discord-channel.mjs    # Discord MCP 서버 코어
-│   └── patrasche-discord.mjs  # Patrasche 설정
+│   └── pivot-discord.mjs      # Pivot 설정
 ├── hooks/
 │   ├── session-start.sh       # macOS SessionStart
 │   ├── session-start.ps1      # Windows SessionStart
@@ -100,16 +72,31 @@ patrasche/
 
 **macOS:**
 ```
-~/Documents/Patrasche_Memory/
-├── session_notes/patrasche/   # 세션 노트 (YYYY-MM-DD.md)
-├── inbox/                     # Discord 첨부파일 다운로드
-└── checkpoint.md              # 컴팩션 복구용
+~/Documents/Pivot_Memory/
+├── session_notes/pivot/   # 세션 노트 (YYYY-MM-DD.md)
+├── inbox/                 # Discord 첨부파일 다운로드 (raw 데이터 입력)
+├── rules/                 # 확정된 변환 규칙 세트
+├── datasets/              # 승인된 정합 데이터 스냅샷
+└── checkpoint.md          # 컴팩션 복구용
 ```
 
 **Windows:**
 ```
-%USERPROFILE%\Documents\Patrasche_Memory\
-├── session_notes\patrasche\
+%USERPROFILE%\Documents\Pivot_Memory\
+├── session_notes\pivot\
 ├── inbox\
+├── rules\
+├── datasets\
 └── checkpoint.md
 ```
+
+## Purpose 1 사용 흐름
+
+1. 비정합 raw 데이터(CSV/XLSX/JSON 등)를 Discord에 첨부 → `inbox/` 에 저장됨
+2. Pivot이 스키마 추론 → 변환 결과 + 변환 규칙을 Discord로 보고
+3. 교정/승인 — 승인된 규칙은 `rules/` 에, 정합 데이터는 `datasets/` 에 저장
+4. 결과 데이터(label만)를 주면 Pivot이 축적된 규칙으로 원본 패턴 역추론
+
+## Purpose 2 전환
+
+새 페르소나 주입 시 `CLAUDE.md`의 **Reset Protocol** 섹션 참고. `.claude/memory/` 와 `~/Documents/Pivot_Memory/` 를 비우고 새 페르소나로 교체.

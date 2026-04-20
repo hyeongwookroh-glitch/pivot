@@ -1,10 +1,10 @@
 #!/bin/bash
 # PreCompact hook — force checkpoint write before context compression
 
-PATRASCHE_MEMORY="${PATRASCHE_MEMORY_DIR:-$HOME/Documents/Patrasche_Memory}"
-CHECKPOINT="$PATRASCHE_MEMORY/checkpoint.md"
+PIVOT_MEMORY="${PIVOT_MEMORY_DIR:-$HOME/Documents/Pivot_Memory}"
+CHECKPOINT="$PIVOT_MEMORY/checkpoint.md"
 
-echo "=== [Patrasche PreCompact] ==="
+echo "=== [Pivot PreCompact] ==="
 echo ""
 echo "Context compaction imminent."
 echo ""

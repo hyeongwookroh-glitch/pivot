@@ -24,8 +24,8 @@ import { z } from 'zod'
  * @param {string} config.homeChannel  — Discord channel ID (listen without mention)
  * @param {string} config.emoji
  * @param {string} config.instructions — MCP server instructions string
- * @param {string} config.memoryEnvKey — env var name for memory dir (e.g. 'PATRASCHE_MEMORY_DIR')
- * @param {string} config.memoryDefault — default memory dir name (e.g. 'Patrasche_Memory')
+ * @param {string} config.memoryEnvKey — env var name for memory dir (e.g. 'PIVOT_MEMORY_DIR')
+ * @param {string} config.memoryDefault — default memory dir name (e.g. 'Pivot_Memory')
  */
 export async function createChannel(config) {
   const { agentName, homeChannel, emoji, instructions, memoryEnvKey, memoryDefault } = config
@@ -39,9 +39,9 @@ export async function createChannel(config) {
   const LABEL = agentName.toUpperCase()
   const log = (...args) => process.stderr.write(`[${LABEL}] ${args.join(' ')}\n`)
 
-  const MEMORY_BASE = process.env[memoryEnvKey || 'PATRASCHE_MEMORY_DIR']
-    ? (process.env[memoryEnvKey || 'PATRASCHE_MEMORY_DIR']).replace(/^~/, os.homedir())
-    : path.join(os.homedir(), 'Documents', memoryDefault || 'Patrasche_Memory')
+  const MEMORY_BASE = process.env[memoryEnvKey || 'PIVOT_MEMORY_DIR']
+    ? (process.env[memoryEnvKey || 'PIVOT_MEMORY_DIR']).replace(/^~/, os.homedir())
+    : path.join(os.homedir(), 'Documents', memoryDefault || 'Pivot_Memory')
   const INBOX_DIR = path.join(MEMORY_BASE, 'inbox')
 
   // Dedup guard
@@ -326,7 +326,7 @@ export async function createChannel(config) {
     mcp.notification({
       method: 'notifications/claude/channel',
       params: {
-        content: `[SYSTEM] 30 minutes elapsed. Write session notes to ~/Documents/${memoryDefault || 'Patrasche_Memory'}/session_notes/${memDir}/ (today's date file). Append if exists.`,
+        content: `[SYSTEM] 30 minutes elapsed. Write session notes to ~/Documents/${memoryDefault || 'Pivot_Memory'}/session_notes/${memDir}/ (today's date file). Append if exists.`,
         meta: { sender: 'SYSTEM', channelId: '', authorId: '', timestamp: new Date().toISOString() },
       },
     }).catch(() => {})

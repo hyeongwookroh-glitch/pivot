@@ -17,5 +17,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# Downloaded game assets (fetched by scripts/install-boardgame-assets.*)
-assets/sfx/kenney/
+# Local data (raw inputs, intermediates, Python venv)
+data/
+*.csv
+*.xlsx
+*.parquet
+.venv/

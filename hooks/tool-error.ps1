@@ -1,6 +1,6 @@
 # PostToolUseFailure hook — track consecutive tool errors, warn on diminishing returns
 
-$AgentName = "patrasche"
+$AgentName = "pivot"
 $ErrorFile = "$env:TEMP\${AgentName}_consecutive_errors.txt"
 
 $Count = 0

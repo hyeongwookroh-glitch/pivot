@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pivot": {
+      "command": "node",
+      "args": ["channels/pivot-discord.mjs"]
+    }
+  }
+}

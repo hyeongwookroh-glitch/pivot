@@ -1,8 +1,8 @@
 #!/bin/bash
 # Stop hook — mark session end in today's notes
 
-PATRASCHE_MEMORY="${PATRASCHE_MEMORY_DIR:-$HOME/Documents/Patrasche_Memory}"
-SESSION_DIR="$PATRASCHE_MEMORY/session_notes/patrasche"
+PIVOT_MEMORY="${PIVOT_MEMORY_DIR:-$HOME/Documents/Pivot_Memory}"
+SESSION_DIR="$PIVOT_MEMORY/session_notes/pivot"
 TODAY=$(date +%Y-%m-%d)
 SESSION_FILE="$SESSION_DIR/$TODAY.md"
 

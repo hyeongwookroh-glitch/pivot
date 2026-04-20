@@ -1,11 +1,11 @@
 # PostCompact hook — re-inject critical context after context compaction
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-$PatrascheMemory = if ($env:PATRASCHE_MEMORY_DIR) { $env:PATRASCHE_MEMORY_DIR } else { "$env:USERPROFILE\Documents\Patrasche_Memory" }
-$SessionDir = "$PatrascheMemory\session_notes\patrasche"
+$PivotMemory = if ($env:PIVOT_MEMORY_DIR) { $env:PIVOT_MEMORY_DIR } else { "$env:USERPROFILE\Documents\Pivot_Memory" }
+$SessionDir = "$PivotMemory\session_notes\pivot"
 $MemoryDir = "$RepoRoot\.claude\memory"
 
-Write-Output "=== [Patrasche PostCompact Recovery] ==="
+Write-Output "=== [Pivot PostCompact Recovery] ==="
 Write-Output ""
 
 Write-Output "## Core Persona"
@@ -13,7 +13,7 @@ Write-Output ""
 Get-Content "$RepoRoot\CLAUDE.md"
 Write-Output ""
 
-$checkpointPaths = @("$PatrascheMemory\checkpoint.md", "$MemoryDir\checkpoint.md")
+$checkpointPaths = @("$PivotMemory\checkpoint.md", "$MemoryDir\checkpoint.md")
 foreach ($cp in $checkpointPaths) {
     if (Test-Path $cp) {
         Write-Output "## Checkpoint (recovered --- act on this IMMEDIATELY)"

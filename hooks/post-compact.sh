@@ -2,11 +2,11 @@
 # PostCompact hook — re-inject critical context after context compaction
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PATRASCHE_MEMORY="${PATRASCHE_MEMORY_DIR:-$HOME/Documents/Patrasche_Memory}"
-SESSION_DIR="$PATRASCHE_MEMORY/session_notes/patrasche"
+PIVOT_MEMORY="${PIVOT_MEMORY_DIR:-$HOME/Documents/Pivot_Memory}"
+SESSION_DIR="$PIVOT_MEMORY/session_notes/pivot"
 MEMORY_DIR="$REPO_ROOT/.claude/memory"
 
-echo "=== [Patrasche PostCompact Recovery] ==="
+echo "=== [Pivot PostCompact Recovery] ==="
 echo ""
 
 echo "## Core Persona"
@@ -14,7 +14,7 @@ echo ""
 cat "$REPO_ROOT/CLAUDE.md"
 echo ""
 
-for cp in "$PATRASCHE_MEMORY/checkpoint.md" "$MEMORY_DIR/checkpoint.md"; do
+for cp in "$PIVOT_MEMORY/checkpoint.md" "$MEMORY_DIR/checkpoint.md"; do
   if [ -f "$cp" ]; then
     echo "## Checkpoint (recovered — act on this IMMEDIATELY)"
     echo ""

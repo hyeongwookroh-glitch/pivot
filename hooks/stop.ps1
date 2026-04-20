@@ -1,7 +1,7 @@
 # Stop hook — mark session end in today's notes
 
-$PatrascheMemory = if ($env:PATRASCHE_MEMORY_DIR) { $env:PATRASCHE_MEMORY_DIR } else { "$env:USERPROFILE\Documents\Patrasche_Memory" }
-$SessionDir = "$PatrascheMemory\session_notes\patrasche"
+$PivotMemory = if ($env:PIVOT_MEMORY_DIR) { $env:PIVOT_MEMORY_DIR } else { "$env:USERPROFILE\Documents\Pivot_Memory" }
+$SessionDir = "$PivotMemory\session_notes\pivot"
 $today = Get-Date -Format "yyyy-MM-dd"
 $SessionFile = "$SessionDir\$today.md"
 

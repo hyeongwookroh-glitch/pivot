@@ -2,11 +2,11 @@
 # SessionStart hook — load previous session context before first response
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PATRASCHE_MEMORY="${PATRASCHE_MEMORY_DIR:-$HOME/Documents/Patrasche_Memory}"
-SESSION_DIR="$PATRASCHE_MEMORY/session_notes/patrasche"
+PIVOT_MEMORY="${PIVOT_MEMORY_DIR:-$HOME/Documents/Pivot_Memory}"
+SESSION_DIR="$PIVOT_MEMORY/session_notes/pivot"
 MEMORY_DIR="$REPO_ROOT/.claude/memory"
 
-echo "=== [Patrasche Session Startup] ==="
+echo "=== [Pivot Session Startup] ==="
 echo ""
 
 mkdir -p "$SESSION_DIR"

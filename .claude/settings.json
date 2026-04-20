@@ -45,7 +45,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "rm -f /tmp/patrasche_consecutive_errors"
+            "command": "rm -f /tmp/pivot_consecutive_errors"
           }
         ]
       }
